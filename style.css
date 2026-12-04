@@ -66,6 +66,7 @@
   flex: 1 1 50%;
   align-items: center;
   justify-content: center;
+  width: 50%;
   min-height: 430px;
   padding: 32px;
   overflow: hidden;
