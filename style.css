@@ -1,4 +1,12 @@
-
+:root {
+  --gb-red: #d71920;
+  --gb-red-dark: #8f080d;
+  --gb-red-light: #f0443d;
+  --screen: #dce8c8;
+  --ink: #111217;
+  --button: #3e4148;
+  --button-shadow: #17181c;
+}
 * {
     box-sizing: border-box;
   }
@@ -6,12 +14,27 @@
   body {
     font-family: helvetica, arial, sans-serif;
     margin: 25px;
+    min-height: 100vh;
+  padding: 32px 16px;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.2), transparent 34%),
+    linear-gradient(135deg, #8e1116 0%, var(--gb-red) 46%, #a90a10 100%);
   }
   
   main {
-    display:block;
-    height:175px;
-  }
+  position: relative;
+  width: min(100%, 720px);
+  min-height: 820px;
+  margin: 0 auto;
+  padding: 52px 42px 44px;
+  overflow: hidden;
+  border: 4px solid #69070b;
+  border-radius: 34px 34px 50px 50px;
+  background: linear-gradient(105deg, rgba(255,255,255,.2), transparent 19%),
+    linear-gradient(160deg, var(--gb-red-light), var(--gb-red) 42%, #b1080e);
+  box-shadow: 0 22px 0 rgba(65,0,2,.3), inset 0 0 0 3px rgba(255,255,255,.12);
+}
+
   
   header {
     border-bottom: 1px solid black;
@@ -55,47 +78,61 @@
   transform-origin: center center;
   }
   
-  .dashboard div {
-    display:block;
-    background-color: #fffaf0;
-  }
-  
-  .pet-image-container {
+/* Control panel */
+.dashboard {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 44px 20px 0;
+}
+
+.dashboard div { background: transparent; }
+
+/* The changing pet name becomes the logo beneath the screen. */
+.dashboard > div:has(.petName) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+ 
+.pet-image-container {
   position: relative;
   display: flex;
-  flex: 1 1 50%;
   align-items: center;
   justify-content: center;
-  width: 50%;
+  width: 100%;
   min-height: 430px;
-  padding: 32px;
+  padding: 28px;
   overflow: hidden;
-  background: linear-gradient(160deg, #fff0b8, #ffd5e4 55%, #c9f4dc);
-  }
+  border: 8px solid #f2f2f2;
+  border-radius: 26px;
+  background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,0)), var(--screen);
+  box-shadow: 0 0 0 5px #202125, 0 0 0 10px #07080a,
+    inset 0 0 0 4px #99a786, inset 0 0 24px rgba(48,67,45,.45);
+}
+  
+ .button-container {
+  display: grid;
+  grid-template-columns: repeat(2, 130px);
+  justify-content: center;
+  gap: 18px 22px;
+  width: min(100%, 320px);
+  margin: 24px auto 0;
+}
 
-  .dashboard {
-    float:left;
-    padding:20px;
-  }
-  
-  .button-container {
-    margin-top:20px;
-    margin-bottom:20px;
-  }
-  
-  .button-container button {
-    width: 100px;
-    margin-bottom: 20px;
-      margin-right: 10px;
-      text-align: center;
-      float: left;
-    font-size:15px;
-    background-color: #1e2835;
-    border-color: #404853;
-    cursor:pointer;
-    background-image: linear-gradient(to bottom,rgba(246,246,246,.1)0%,rgba(30,40,53,0)66%);
-    color: #fafafa;
-  }
+.button-container button,
+.change-name-button {
+  appearance: none;
+  width: 130px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 3px solid var(--button-shadow);
+  border-radius: 12px;
+  color: #000000;
+}
 
   .grape {
     position: absolute;
@@ -105,14 +142,6 @@
     z-index: 10;
     pointer-events: none;
 }
-
-.change-name-button{
- width: 100px; 
- padding: 8px; 
- background: #9de4c2; 
- color: #245b4b; 
-}
-
 
 .button-container button:hover,
 .change-name-button:hover { filter: brightness(1.07); transform: translateY(-2px); }
